@@ -1,0 +1,1 @@
+# Teka-Kata-Rukhsah-Anugerah-Daripada-Allah-SWT
