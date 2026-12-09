@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Teka Kata Rukhsah: Anugerah Daripada Allah SWT — Pendidikan Islam Tingkatan 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared tokens */
+      --positive: #2b6b43;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .page-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Topic Tabs & Almanac Progress Strip */
+    .controls-band {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topic-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .topic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .topic-btn:hover {
+      background-color: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .topic-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .topic-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topic-btn[aria-selected="true"] .topic-count {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Almanac Phenology / Question Progress Strip */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .strip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .strip-status {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .strip-total-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .season-cell:hover {
+      transform: translateY(-1px);
+    }
+
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Puzzle Board Column */
+    .puzzle-panel {
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .puzzle-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .selection-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--border-soft);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      flex: 1 1 220px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .selection-pill.is-active {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .selection-pill.is-success {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .selection-pill.is-error {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .icon-btn svg,
+    .btn svg,
+    .hint-banner svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Word Search Grid Stage */
+    .grid-stage {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      border: var(--border-soft);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .grid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .found-line {
+      stroke-linecap: round;
+      stroke-width: 68;
+      opacity: 0.34;
+    }
+
+    .active-line {
+      stroke: var(--tertiary);
+      stroke-linecap: round;
+      stroke-width: 68;
+      opacity: 0.42;
+    }
+
+    .letter-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      grid-template-rows: repeat(10, minmax(0, 1fr));
+      width: 100%;
+      height: 100%;
+    }
+
+    .grid-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2.8vw, 1.3rem);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      position: relative;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .grid-cell:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .grid-cell.is-selected {
+      color: var(--on-tertiary-container);
+      transform: scale(1.08);
+    }
+
+    .grid-cell.is-anchor {
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .grid-cell.is-hint-pulse {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      animation: hintPop 650ms var(--ease-out) 2;
+    }
+
+    .grid-cell.is-found-cell {
+      color: var(--on-surface);
+    }
+
+    @keyframes hintPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    /* Action Buttons Row */
+    .puzzle-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .btn-ochre:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+    }
+
+    .btn-quiet:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hint-banner {
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: var(--body-size);
+    }
+
+    .hint-banner.is-visible {
+      display: flex;
+    }
+
+    .grid-tip {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Questions Panel */
+    .questions-panel {
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .panel-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .completion-card {
+      display: none;
+      gap: var(--space-sm);
+    }
+
+    .completion-card.is-visible {
+      display: grid;
+    }
+
+    .completion-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .completion-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .questions-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .question-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .question-card:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .question-card.is-focused {
+      background-color: var(--background);
+      border-color: var(--tertiary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .question-card.is-solved {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-number {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .question-card.is-solved .q-number {
+      color: var(--primary);
+    }
+
+    .q-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .question-card.is-focused:not(.is-solved) .q-badge {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .question-card.is-solved .q-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .q-sentence {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 10px;
+      margin: 0 2px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      border: 1px dashed var(--outline);
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      vertical-align: baseline;
+    }
+
+    .blank-slot.is-hinted {
+      background-color: var(--tertiary-container);
+      border-style: solid;
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    .blank-slot.is-filled {
+      background-color: var(--primary-container);
+      border-style: solid;
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      letter-spacing: 0.04em;
+    }
+
+    .q-note {
+      margin: var(--space-xs) 0 0;
+      padding-top: var(--space-xs);
+      border-top: var(--border-soft);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .q-note strong {
+      color: var(--primary);
+    }
+
+    /* Reference Footer Cards */
+    .summary-section {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .ref-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .ref-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .ref-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .source-credit {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Container & Responsive Queries */
+    @container (max-width: 420px) {
+      .puzzle-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .actions-left {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+      .topic-group {
+        width: 100%;
+      }
+      .topic-btn {
+        flex: 1 1 auto;
+        justify-content: space-between;
+      }
+      .grid-stage {
+        padding: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-header">
+      <p class="kicker">Pendidikan Islam Tingkatan 2 &bull; Pelajaran 17</p>
+      <h1 class="page-title">Teka Kata Rukhsah: Anugerah Daripada Allah SWT</h1>
+      <p class="page-subtitle">
+        Seret garisan merentasi huruf tersembunyi di dalam kotak huruf untuk melengkapkan jawapan pada setiap tempat kosong mengikut set topik.
+      </p>
+    </header>
+
+    <section class="controls-band" aria-label="Pilihan Topik dan Penjejak Kemajuan">
+      <div class="topic-tabs">
+        <div class="topic-group" role="tablist" aria-label="Set Topik Rukhsah">
+          <button type="button" class="topic-btn" role="tab" id="tab-konsep" aria-selected="true" onclick="selectTopic('konsep')">
+            <span>Konsep &amp; Hikmah</span>
+            <span class="topic-count" id="count-konsep">0/6</span>
+          </button>
+          <button type="button" class="topic-btn" role="tab" id="tab-balutan" aria-selected="false" onclick="selectTopic('balutan')">
+            <span>Menyapu Balutan</span>
+            <span class="topic-count" id="count-balutan">0/6</span>
+          </button>
+          <button type="button" class="topic-btn" role="tab" id="tab-anggota" aria-selected="false" onclick="selectTopic('anggota')">
+            <span>Anggota Wuduk</span>
+            <span class="topic-count" id="count-anggota">0/6</span>
+          </button>
+        </div>
+        <div class="strip-total-badge" id="total-progress-badge">Jumlah Keseluruhan: 0/18</div>
+      </div>
+
+      <div class="season-strip" aria-label="Penjejak kemajuan soalan tempat kosong">
+        <div class="strip-meta">
+          <span class="strip-label">Penjejak Kemajuan</span>
+          <span class="strip-status" id="strip-status-text">0 daripada 6 tempat kosong lengkap</span>
+        </div>
+        <div class="season-cells" id="progress-cells" role="group" aria-label="Status setiap soalan"></div>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- Kotak Huruf Teka Kata -->
+      <section class="card is-interactive puzzle-panel" aria-label="Kotak Huruf Teka Kata">
+        <div class="puzzle-topbar">
+          <div class="selection-pill" id="selection-preview" aria-live="polite">
+            Seret garisan pada huruf&hellip;
+          </div>
+          <button type="button" class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" aria-pressed="true" title="Tukar kesan bunyi">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span id="sound-label">Bunyi</span>
+          </button>
+        </div>
+
+        <div class="grid-stage" id="grid-stage">
+          <div class="grid-inner" id="grid-inner">
+            <svg class="grid-svg" id="grid-svg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+            <div class="letter-grid" id="letter-grid" role="grid" aria-label="Kotak huruf 10 kali 10"></div>
+          </div>
+        </div>
+
+        <div class="hint-banner" id="hint-banner" role="status" aria-live="polite">
+          <i data-lucide="lightbulb" aria-hidden="true"></i>
+          <div id="hint-banner-text"></div>
+        </div>
+
+        <div class="puzzle-actions">
+          <div class="actions-left">
+            <button type="button" class="btn btn-ochre" id="hint-btn" onclick="useHint()">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <span>Petunjuk</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="shuffle-btn" onclick="shuffleCurrentBoard()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              <span>Susun Semula</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-quiet" id="reset-btn" onclick="handleReset(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Set Semula</span>
+          </button>
+        </div>
+
+        <p class="grid-tip">
+          Tip: Seret garisan secara mendatar, menegak atau menyerong. Anda juga boleh mengetik huruf mula dan huruf akhir secara berturutan.
+        </p>
+      </section>
+
+      <!-- Senarai Soalan Tempat Kosong -->
+      <section class="questions-panel" aria-label="Senarai Soalan Tempat Kosong">
+        <div class="panel-header">
+          <h2 class="section-heading" id="topic-heading">Set 1: Konsep &amp; Hikmah</h2>
+          <span class="panel-counter" id="panel-counter">0 / 6 Selesai</span>
+        </div>
+
+        <div class="card is-leaf-highlight completion-card" id="completion-card" aria-live="polite">
+          <h3 class="completion-title" id="completion-title">Tahniah! Semua tempat kosong bagi set ini telah dilengkapkan.</h3>
+          <div class="completion-stats" id="completion-stats"></div>
+          <div>
+            <button type="button" class="btn btn-primary" id="next-topic-btn" onclick="goToNextTopic()">
+              <span>Teruskan ke Set Seterusnya</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+      </section>
+    </main>
+
+    <section class="summary-section" aria-label="Nota Ringkas Pelajaran 17">
+      <div class="card-grid">
+        <article class="ref-card">
+          <p class="kicker">Konsep Asas</p>
+          <h3>Rukhsah &amp; Hikmah</h3>
+          <p>Kemudahan yang disyariatkan oleh Allah SWT kepada mukalaf ketika keuzuran seperti musafir, sakit atau ketiadaan air agar ibadat terus dilaksanakan dengan istiqamah.</p>
+        </article>
+        <article class="ref-card">
+          <p class="kicker">Taharah Pesakit</p>
+          <h3>Menyapu Balutan (Al-Jabirah)</h3>
+          <p>Wajib menyapu air di atas balutan apabila anggota luka atau patah tidak boleh terkena air, dengan menjaga tertib wuduk dan tidak membuka balutan jika memudaratkan.</p>
+        </article>
+        <article class="ref-card">
+          <p class="kicker">Rukun &amp; Sunat</p>
+          <h3>Anggota Wuduk</h3>
+          <p>Enam rukun wuduk ialah niat, membasuh muka, membasuh kedua-dua tangan hingga ke siku, menyapu sebahagian kepala, membasuh kedua-dua kaki hingga buku lali serta tertib.</p>
+        </article>
+      </div>
+      <p class="source-credit">Sukatan Mata Pelajaran: Pendidikan Islam Tingkatan 2 (KSSM) &mdash; Pelajaran 17: Rukhsah Anugerah Daripada Allah SWT.</p>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const GRID_SIZE = 10;
+
+    const TOPIC_ORDER = [`konsep`, `balutan`, `anggota`];
+
+    const TOPICS = {
+      konsep: {
+        id: `konsep`,
+        title: `Set 1: Konsep & Hikmah`,
+        shortTitle: `Konsep & Hikmah`,
+        questions: [
+          {
+            id: `k1`,
+            word: `RUKHSAH`,
+            before: ``,
+            after: ` bermaksud kemudahan yang disyariatkan oleh Allah SWT kepada umat Islam ketika berada dalam kesukaran.`,
+            clue: `Istilah syarak bagi keringanan hukum ketika uzur.`,
+            note: `Rukhsah merupakan keringanan hukum agar umat Islam sentiasa mampu melaksanakan perintah Allah SWT.`
+          },
+          {
+            id: `k2`,
+            word: `KEMUDAHAN`,
+            before: `Pensyariatan rukhsah merupakan satu `,
+            after: ` yang diberikan kepada mukalaf apabila menghadapi keuzuran tertentu.`,
+            clue: `Sinonim bagi keringanan atau kesenangan dalam beribadat.`,
+            note: `Islam ialah agama yang mudah dan tidak membebankan penganutnya melebihi keupayaan diri.`
+          },
+          {
+            id: `k3`,
+            word: `MUSAFIR`,
+            before: `Solat secara jamak dan qasar merupakan contoh rukhsah yang diberikan kepada orang yang sedang `,
+            after: `.`,
+            clue: `Orang yang berada dalam perjalanan jauh melebihi dua marhalah.`,
+            note: `Orang yang bermusafir dengan tujuan yang diharuskan syarak layak menunaikan solat jamak dan qasar.`
+          },
+          {
+            id: `k4`,
+            word: `TAYAMMUM`,
+            before: `Umat Islam diharuskan melakukan `,
+            after: ` sebagai ganti wuduk apabila ketiadaan air atau tidak boleh terkena air.`,
+            clue: `Menyapu debu tanah yang suci ke muka dan kedua-dua tangan hingga ke siku.`,
+            note: `Tayammum menggantikan wuduk atau mandi wajib bagi membolehkan seseorang menunaikan solat.`
+          },
+          {
+            id: `k5`,
+            word: `RAHMAH`,
+            before: `Antara hikmah rukhsah ialah membuktikan sifat `,
+            after: ` dan kasih sayang Allah SWT terhadap hamba-Nya.`,
+            clue: `Kasih sayang dan belas kasihan Allah SWT.`,
+            note: `Allah SWT Maha Penyayang dan sentiasa memberi ruang keringanan ketika hamba-Nya ditimpa kesusahan.`
+          },
+          {
+            id: `k6`,
+            word: `ISTIQAMAH`,
+            before: `Keringanan beribadat semasa sakit dapat mendidik jiwa agar sentiasa `,
+            after: ` menunaikan perintah Allah SWT.`,
+            clue: `Berterusan dan tetap teguh melaksanakan amalan kebaikan.`,
+            note: `Walaupun uzur, kewajipan solat tetap ditunaikan mengikut kemampuan agar jiwa terus istiqamah.`
+          }
+        ]
+      },
+      balutan: {
+        id: `balutan`,
+        title: `Set 2: Menyapu Balutan`,
+        shortTitle: `Menyapu Balutan`,
+        questions: [
+          {
+            id: `b1`,
+            word: `BALUTAN`,
+            before: `Al-Jabirah merujuk kepada `,
+            after: ` seperti kain pembalut, plaster atau simen pada anggota yang cedera.`,
+            clue: `Bahan yang membalut luka atau bahagian tulang yang patah.`,
+            note: `Balutan digunakan untuk melindungi luka atau bahagian patah agar cepat sembuh dan selamat.`
+          },
+          {
+            id: `b2`,
+            word: `WAJIB`,
+            before: `Hukum menyapu air di atas balutan bagi orang yang tidak boleh membasuh anggota luka ialah `,
+            after: `.`,
+            clue: `Hukum syarak yang mesti dilakukan apabila memenuhi syarat.`,
+            note: `Menyapu air di atas balutan adalah wajib sebagai ganti basuhan anggota wuduk yang berbalut.`
+          },
+          {
+            id: `b3`,
+            word: `CEDERA`,
+            before: `Rukhsah menyapu balutan disyariatkan bagi anggota tubuh yang mengalami luka, patah atau `,
+            after: `.`,
+            clue: `Keadaan anggota badan yang tercedera atau sakit.`,
+            note: `Sekiranya terkena air boleh melambatkan kesembuhan luka, anggota tersebut tidak perlu dibasuh.`
+          },
+          {
+            id: `b4`,
+            word: `TERTIB`,
+            before: `Ketika berwuduk dengan anggota berbalut, seseorang mestilah menjaga `,
+            after: ` mengikut urutan rukun wuduk.`,
+            clue: `Susunan atau aturan yang teratur dalam rukun wuduk.`,
+            note: `Basuh anggota sihat, sapu air di atas balutan mengikut urutan, dan lakukan tayammum jika disyaratkan.`
+          },
+          {
+            id: `b5`,
+            word: `MUDARAT`,
+            before: `Balutan tidak perlu dibuka semasa berwuduk sekiranya perbuatan itu boleh mendatangkan `,
+            after: ` kepada pesakit.`,
+            clue: `Kesan buruk, bahaya atau kesakitan yang lebih teruk.`,
+            note: `Prinsip syariat Islam menolak kemudaratan dan mengutamakan keselamatan serta kesembuhan pesakit.`
+          },
+          {
+            id: `b6`,
+            word: `SUCI`,
+            before: `Antara syarat sah menyapu balutan ialah balutan hendaklah dipakai dalam keadaan `,
+            after: ` jika membolehkan.`,
+            clue: `Keadaan bersih daripada hadas kecil dan hadas besar.`,
+            note: `Namun jika balutan dipasang ketika darurat tanpa sempat berwuduk, rukhsah tetap sah diamalkan.`
+          }
+        ]
+      },
+      anggota: {
+        id: `anggota`,
+        title: `Set 3: Anggota Wuduk`,
+        shortTitle: `Anggota Wuduk`,
+        questions: [
+          {
+            id: `a1`,
+            word: `NIAT`,
+            before: `Rukun wuduk yang pertama ialah `,
+            after: ` berwuduk di dalam hati ketika mula membasuh muka.`,
+            clue: `Azam dalam hati untuk menunaikan ibadah wuduk kerana Allah SWT.`,
+            note: `Niat menjadi penentu sahnya ibadah wuduk dan membezakannya daripada basuhan biasa.`
+          },
+          {
+            id: `a2`,
+            word: `MUKA`,
+            before: `Anggota wuduk pertama yang wajib dibasuh dari tempat tumbuh rambut hingga ke dagu ialah `,
+            after: `.`,
+            clue: `Bahagian hadapan kepala antara kedua-dua telinga.`,
+            note: `Jika terdapat balutan pada muka, basuh bahagian sihat dan sapu air di atas balutan tersebut.`
+          },
+          {
+            id: `a3`,
+            word: `SIKU`,
+            before: `Membasuh kedua-dua belah tangan hendaklah diratakan air bermula dari hujung jari hingga melebihi `,
+            after: `.`,
+            clue: `Sendi yang menghubungkan lengan atas dan lengan bawah.`,
+            note: `Rukun membasuh tangan meliputi keseluruhan telapak tangan, lengan dan kedua-dua siku.`
+          },
+          {
+            id: `a4`,
+            word: `KEPALA`,
+            before: `Selepas membasuh tangan, rukun wuduk yang seterusnya ialah menyapu sebahagian daripada `,
+            after: `.`,
+            clue: `Bahagian paling atas pada tubuh badan manusia.`,
+            note: `Menyapu sebahagian kepala memadai dengan membasahkan sedikit rambut atau kulit kepala.`
+          },
+          {
+            id: `a5`,
+            word: `KAKI`,
+            before: `Membasuh kedua-dua belah `,
+            after: ` hingga melebihi buku lali merupakan rukun wuduk yang kelima.`,
+            clue: `Anggota bawah tubuh yang digunakan untuk berjalan.`,
+            note: `Buku lali dan celah jari kaki hendaklah diratakan air kecuali bahagian yang sedang berbalut.`
+          },
+          {
+            id: `a6`,
+            word: `TELINGA`,
+            before: `Menyapu air pada kedua-dua belah `,
+            after: ` selepas menyapu kepala merupakan amalan sunat dalam wuduk.`,
+            clue: `Anggota pendengaran di kiri dan kanan kepala.`,
+            note: `Amalan sunat seperti berkumur, membasuh hidung dan menyapu telinga menyempurnakan pahala wuduk.`
+          }
+        ]
+      }
+    };
+
+    const LINE_TOKENS = [
+      `var(--data-1)`,
+      `var(--data-2)`,
+      `var(--data-3)`,
+      `var(--data-4)`,
+      `var(--primary)`,
+      `var(--tertiary)`
+    ];
+
+    const DIRECTIONS = [
+      { dr: 0, dc: 1 },   // Kanan
+      { dr: 1, dc: 0 },   // Bawah
+      { dr: 1, dc: 1 },   // Serong bawah kanan
+      { dr: -1, dc: 1 },  // Serong atas kanan
+      { dr: 0, dc: -1 },  // Kiri
+      { dr: -1, dc: 0 },  // Atas
+      { dr: 1, dc: -1 },  // Serong bawah kiri
+      { dr: -1, dc: -1 }  // Serong atas kiri
+    ];
+
+    let appState = {
+      activeTopicId: `konsep`,
+      focusedQuestionId: `k1`,
+      solvedByTopic: {
+        konsep: [],
+        balutan: [],
+        anggota: []
+      },
+      hintLevels: {},
+      hintsUsed: 0,
+      soundEnabled: true,
+      boards: {}
+    };
+
+    // Transient interaction state
+    let isDragging = false;
+    let dragStart = null;
+    let dragCells = [];
+    let tapAnchor = null;
+    let audioCtx = null;
+
+    function cloneDefaultState() {
+      return {
+        activeTopicId: `konsep`,
+        focusedQuestionId: `k1`,
+        solvedByTopic: {
+          konsep: [],
+          balutan: [],
+          anggota: []
+        },
+        hintLevels: {},
+        hintsUsed: 0,
+        soundEnabled: true,
+        boards: {}
+      };
+    }
+
+    function generateBoardForTopic(topicId) {
+      const topic = TOPICS[topicId];
+      if (!topic) return null;
+
+      // Sort longest words first for reliable placement
+      const sortedQuestions = [...topic.questions].sort((a, b) => b.word.length - a.word.length);
+
+      for (let attempt = 0; attempt < 40; attempt++) {
+        const grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(``));
+        const placements = {};
+        let allPlaced = true;
+
+        for (const q of sortedQuestions) {
+          const placed = tryPlaceWord(grid, q.word);
+          if (!placed) {
+            allPlaced = false;
+            break;
+          }
+          placements[q.id] = placed;
+        }
+
+        if (allPlaced) {
+          fillRemainingCells(grid);
+          return { grid, placements };
+        }
+      }
+
+      // Deterministic fallback guaranteeing placement horizontally/vertically
+      const fallbackGrid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(``));
+      const fallbackPlacements = {};
+      sortedQuestions.forEach((q, idx) => {
+        const row = idx;
+        const cells = [];
+        for (let i = 0; i < q.word.length; i++) {
+          fallbackGrid[row][i] = q.word[i];
+          cells.push({ r: row, c: i });
+        }
+        fallbackPlacements[q.id] = cells;
+      });
+      fillRemainingCells(fallbackGrid);
+      return { grid: fallbackGrid, placements: fallbackPlacements };
+    }
+
+    function tryPlaceWord(grid, word) {
+      const candidates = [];
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          for (const dir of DIRECTIONS) {
+            const endR = r + (word.length - 1) * dir.dr;
+            const endC = c + (word.length - 1) * dir.dc;
+            if (endR < 0 || endR >= GRID_SIZE || endC < 0 || endC >= GRID_SIZE) continue;
+
+            let valid = true;
+            let intersections = 0;
+            for (let i = 0; i < word.length; i++) {
+              const nr = r + i * dir.dr;
+              const nc = c + i * dir.dc;
+              const existing = grid[nr][nc];
+              if (existing !== `` && existing !== word[i]) {
+                valid = false;
+                break;
+              }
+              if (existing === word[i]) intersections++;
+            }
+
+            if (valid) {
+              candidates.push({ r, c, dir, intersections });
+            }
+          }
+        }
+      }
+
+      if (candidates.length === 0) return null;
+
+      // Shuffle candidates, lightly favoring readable forward directions and clean layouts
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = candidates[i];
+        candidates[i] = candidates[j];
+        candidates[j] = tmp;
+      }
+
+      // Pick among candidates preferring 0 or 1 intersection
+      candidates.sort((a, b) => a.intersections - b.intersections);
+      const poolSize = Math.min(12, candidates.length);
+      const chosen = candidates[Math.floor(Math.random() * poolSize)];
+
+      const cells = [];
+      for (let i = 0; i < word.length; i++) {
+        const nr = chosen.r + i * chosen.dir.dr;
+        const nc = chosen.c + i * chosen.dir.dc;
+        grid[nr][nc] = word[i];
+        cells.push({ r: nr, c: nc });
+      }
+      return cells;
+    }
+
+    function fillRemainingCells(grid) {
+      const letters = `AAABDEHIIKKLMNNOOPRSSTTUWY`;
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (grid[r][c] === ``) {
+            grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+          }
+        }
+      }
+    }
+
+    function ensureBoards() {
+      for (const tid of TOPIC_ORDER) {
+        if (!appState.boards[tid] || !appState.boards[tid].grid || !appState.boards[tid].placements) {
+          appState.boards[tid] = generateBoardForTopic(tid);
+        }
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function playChime(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const freqs = type === `success` ? [523.25, 659.25, 783.99] : type === `complete` ? [523.25, 659.25, 783.99, 1046.5] : [260];
+
+        freqs.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === `error` ? `triangle` : `sine`;
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.06 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.26);
+        });
+      } catch (err) {
+        // Audio optional
+      }
+    }
+
+    function selectTopic(topicId) {
+      if (!TOPICS[topicId]) return;
+      appState.activeTopicId = topicId;
+      tapAnchor = null;
+      dragCells = [];
+
+      const solved = appState.solvedByTopic[topicId] || [];
+      const firstUnsolved = TOPICS[topicId].questions.find((q) => !solved.includes(q.id));
+      appState.focusedQuestionId = firstUnsolved ? firstUnsolved.id : TOPICS[topicId].questions[0].id;
+
+      hideHintBanner();
+      setPreviewMessage(`Seret garisan pada huruf…`, `default`);
+      renderAll();
+      persistState();
+    }
+
+    function focusQuestion(questionId) {
+      appState.focusedQuestionId = questionId;
+      hideHintBanner();
+      renderAll();
+      persistState();
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundButton();
+      persistState();
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById(`sound-toggle-btn`);
+      const label = document.getElementById(`sound-label`);
+      if (!btn || !label) return;
+      btn.setAttribute(`aria-pressed`, appState.soundEnabled ? `true` : `false`);
+      label.textContent = appState.soundEnabled ? `Bunyi` : `Senyap`;
+      const existingIcon = btn.querySelector(`[data-lucide], svg`);
+      if (existingIcon) {
+        const iconEl = document.createElement(`i`);
+        iconEl.setAttribute(`data-lucide`, appState.soundEnabled ? `volume-2` : `volume-x`);
+        iconEl.setAttribute(`aria-hidden`, `true`);
+        existingIcon.replaceWith(iconEl);
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+      }
+    }
+
+    function useHint() {
+      const topic = TOPICS[appState.activeTopicId];
+      if (!topic) return;
+      const solved = appState.solvedByTopic[topic.id] || [];
+
+      let targetQ = topic.questions.find((q) => q.id === appState.focusedQuestionId && !solved.includes(q.id));
+      if (!targetQ) {
+        targetQ = topic.questions.find((q) => !solved.includes(q.id));
+      }
+
+      if (!targetQ) {
+        showHintBanner(`Semua tempat kosong dalam set ini telah pun lengkap dijawab!`);
+        return;
+      }
+
+      appState.focusedQuestionId = targetQ.id;
+      const currentLevel = appState.hintLevels[targetQ.id] || 0;
+      const nextLevel = Math.min(2, currentLevel + 1);
+      if (currentLevel === 0) {
+        appState.hintsUsed += 1;
+      }
+      appState.hintLevels[targetQ.id] = nextLevel;
+
+      const board = appState.boards[topic.id];
+      const placement = board && board.placements ? board.placements[targetQ.id] : null;
+
+      renderAll();
+
+      if (placement && placement.length > 0) {
+        const firstCell = placement[0];
+        pulseCell(firstCell.r, firstCell.c);
+        if (nextLevel >= 2 && placement.length > 1) {
+          pulseCell(placement[1].r, placement[1].c);
+        }
+      }
+
+      const firstLetter = targetQ.word[0];
+      const hintText = nextLevel === 1
+        ? `Soalan ${getQuestionIndex(topic.id, targetQ.id) + 1}: Bermula dengan huruf "${firstLetter}" (${targetQ.word.length} huruf). Petunjuk: ${targetQ.clue}`
+        : `Soalan ${getQuestionIndex(topic.id, targetQ.id) + 1}: Bermula dengan "${targetQ.word.slice(0, 2)}..." (${targetQ.word.length} huruf) — lihat dua huruf yang berkelip di dalam kotak.`;
+      showHintBanner(hintText);
+      persistState();
+    }
+
+    function pulseCell(r, c) {
+      const cellEl = document.querySelector(`.grid-cell[data-r="${r}"][data-c="${c}"]`);
+      if (!cellEl) return;
+      cellEl.classList.remove(`is-hint-pulse`);
+      void cellEl.offsetWidth;
+      cellEl.classList.add(`is-hint-pulse`);
+    }
+
+    function showHintBanner(text) {
+      const banner = document.getElementById(`hint-banner`);
+      const textEl = document.getElementById(`hint-banner-text`);
+      if (!banner || !textEl) return;
+      textEl.textContent = text;
+      banner.classList.add(`is-visible`);
+    }
+
+    function hideHintBanner() {
+      const banner = document.getElementById(`hint-banner`);
+      if (banner) banner.classList.remove(`is-visible`);
+    }
+
+    function shuffleCurrentBoard() {
+      const tid = appState.activeTopicId;
+      appState.boards[tid] = generateBoardForTopic(tid);
+      tapAnchor = null;
+      dragCells = [];
+      hideHintBanner();
+      setPreviewMessage(`Susunan huruf baharu dijana.`, `active`);
+      renderAll();
+      persistState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Klik lagi untuk set semula`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Set Semula`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Set Semula`;
+
+      appState = cloneDefaultState();
+      ensureBoards();
+      tapAnchor = null;
+      dragCells = [];
+      hideHintBanner();
+      setPreviewMessage(`Permainan telah diset semula.`, `default`);
+      renderAll();
+      persistState();
+    }
+
+    function goToNextTopic() {
+      const idx = TOPIC_ORDER.indexOf(appState.activeTopicId);
+      const nextIdx = (idx + 1) % TOPIC_ORDER.length;
+      selectTopic(TOPIC_ORDER[nextIdx]);
+    }
+
+    function getQuestionIndex(topicId, qId) {
+      return TOPICS[topicId].questions.findIndex((q) => q.id === qId);
+    }
+
+    function setPreviewMessage(text, mode) {
+      const pill = document.getElementById(`selection-preview`);
+      if (!pill) return;
+      pill.textContent = text;
+      pill.classList.remove(`is-active`, `is-success`, `is-error`);
+      if (mode === `active`) pill.classList.add(`is-active`);
+      if (mode === `success`) pill.classList.add(`is-success`);
+      if (mode === `error`) pill.classList.add(`is-error`);
+    }
+
+    function getCellFromPointer(clientX, clientY) {
+      const gridEl = document.getElementById(`letter-grid`);
+      if (!gridEl) return null;
+      const rect = gridEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const col = Math.floor(((clientX - rect.left) / rect.width) * GRID_SIZE);
+      const row = Math.floor(((clientY - rect.top) / rect.height) * GRID_SIZE);
+      return {
+        r: Math.max(0, Math.min(GRID_SIZE - 1, row)),
+        c: Math.max(0, Math.min(GRID_SIZE - 1, col))
+      };
+    }
+
+    function computeLineCells(start, end) {
+      const dr = end.r - start.r;
+      const dc = end.c - start.c;
+      if (dr === 0 && dc === 0) return [{ r: start.r, c: start.c }];
+
+      const angle = Math.atan2(dr, dc);
+      const snappedAngle = Math.round(angle / (Math.PI / 4)) * (Math.PI / 4);
+      const sr = Math.round(Math.sin(snappedAngle));
+      const sc = Math.round(Math.cos(snappedAngle));
+
+      let steps = 0;
+      if (sr === 0 || sc === 0) {
+        steps = Math.max(Math.abs(dr), Math.abs(dc));
+      } else {
+        steps = Math.round((Math.abs(dr) + Math.abs(dc)) / 2);
+      }
+
+      const cells = [];
+      for (let i = 0; i <= steps; i++) {
+        const nr = start.r + i * sr;
+        const nc = start.c + i * sc;
+        if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE) break;
+        cells.push({ r: nr, c: nc });
+      }
+      return cells;
+    }
+
+    function areCollinear(start, end) {
+      const dr = Math.abs(end.r - start.r);
+      const dc = Math.abs(end.c - start.c);
+      return dr === 0 || dc === 0 || dr === dc;
+    }
+
+    function evaluateSelection(cells) {
+      if (!cells || cells.length < 2) return false;
+      const topic = TOPICS[appState.activeTopicId];
+      const board = appState.boards[topic.id];
+      if (!topic || !board) return false;
+
+      const forwardWord = cells.map((pt) => board.grid[pt.r][pt.c]).join(``);
+      const reverseWord = forwardWord.split(``).reverse().join(``);
+      const solved = appState.solvedByTopic[topic.id] || [];
+
+      const match = topic.questions.find(
+        (q) => !solved.includes(q.id) && (q.word === forwardWord || q.word === reverseWord)
+      );
+
+      if (match) {
+        solved.push(match.id);
+        appState.solvedByTopic[topic.id] = solved;
+
+        // Store exact found coordinates so line aligns with what user traced or placed
+        if (board.placements) {
+          board.placements[match.id] = forwardWord === match.word ? cells : [...cells].reverse();
+        }
+
+        // Advance focus to next unanswered
+        const nextQ = topic.questions.find((q) => !solved.includes(q.id));
+        if (nextQ) appState.focusedQuestionId = nextQ.id;
+
+        hideHintBanner();
+        const allDone = solved.length === topic.questions.length;
+        playChime(allDone ? `complete` : `success`);
+        setPreviewMessage(`Betul! "${match.word}" dilengkapkan.`, `success`);
+        renderAll();
+        persistState();
+        return true;
+      }
+
+      // Check if already solved
+      const alreadyMatch = topic.questions.find(
+        (q) => solved.includes(q.id) && (q.word === forwardWord || q.word === reverseWord)
+      );
+      if (alreadyMatch) {
+        setPreviewMessage(`"${alreadyMatch.word}" sudah dilengkapkan.`, `active`);
+        return false;
+      }
+
+      playChime(`error`);
+      setPreviewMessage(`"${forwardWord}" tiada dalam senarai set ini.`, `error`);
+      return false;
+    }
+
+    function updateDragVisuals() {
+      const cellEls = document.querySelectorAll(`.grid-cell`);
+      cellEls.forEach((el) => {
+        el.classList.remove(`is-selected`, `is-anchor`);
+      });
+
+      if (tapAnchor) {
+        const anchorEl = document.querySelector(`.grid-cell[data-r="${tapAnchor.r}"][data-c="${tapAnchor.c}"]`);
+        if (anchorEl) anchorEl.classList.add(`is-anchor`);
+      }
+
+      const board = appState.boards[appState.activeTopicId];
+      if (!board) return;
+
+      dragCells.forEach((pt) => {
+        const el = document.querySelector(`.grid-cell[data-r="${pt.r}"][data-c="${pt.c}"]`);
+        if (el) el.classList.add(`is-selected`);
+      });
+
+      if (dragCells.length > 0) {
+        const word = dragCells.map((pt) => board.grid[pt.r][pt.c]).join(` `);
+        setPreviewMessage(`Pilihan: ${word}`, `active`);
+      }
+
+      renderSvgLines();
+    }
+
+    function renderSvgLines() {
+      const svg = document.getElementById(`grid-svg`);
+      if (!svg) return;
+      svg.innerHTML = ``;
+
+      const ns = `http://www.w3.org/2000/svg`;
+      const topic = TOPICS[appState.activeTopicId];
+      const board = appState.boards[appState.activeTopicId];
+      const solved = appState.solvedByTopic[appState.activeTopicId] || [];
+
+      if (topic && board && board.placements) {
+        solved.forEach((qId) => {
+          const path = board.placements[qId];
+          if (!path || path.length < 2) return;
+          const qIdx = getQuestionIndex(topic.id, qId);
+          const colorToken = LINE_TOKENS[qIdx % LINE_TOKENS.length];
+          const first = path[0];
+          const last = path[path.length - 1];
+
+          const line = document.createElementNS(ns, `line`);
+          line.setAttribute(`x1`, String(first.c * 100 + 50));
+          line.setAttribute(`y1`, String(first.r * 100 + 50));
+          line.setAttribute(`x2`, String(last.c * 100 + 50));
+          line.setAttribute(`y2`, String(last.r * 100 + 50));
+          line.setAttribute(`class`, `found-line`);
+          line.setAttribute(`stroke`, colorToken);
+          svg.appendChild(line);
+        });
+      }
+
+      if (dragCells.length >= 1) {
+        const first = dragCells[0];
+        const last = dragCells[dragCells.length - 1];
+        const activeLine = document.createElementNS(ns, `line`);
+        activeLine.setAttribute(`x1`, String(first.c * 100 + 50));
+        activeLine.setAttribute(`y1`, String(first.r * 100 + 50));
+        activeLine.setAttribute(`x2`, String(last.c * 100 + 50));
+        activeLine.setAttribute(`y2`, String(last.r * 100 + 50));
+        activeLine.setAttribute(`class`, `active-line`);
+        svg.appendChild(activeLine);
+      }
+    }
+
+    function bindGridInteractions() {
+      const stage = document.getElementById(`grid-stage`);
+      if (!stage) return;
+
+      stage.addEventListener(`pointerdown`, (e) => {
+        const pt = getCellFromPointer(e.clientX, e.clientY);
+        if (!pt) return;
+        e.preventDefault();
+        if (stage.setPointerCapture) {
+          try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        isDragging = true;
+        dragStart = pt;
+        dragCells = [pt];
+        updateDragVisuals();
+      });
+
+      stage.addEventListener(`pointermove`, (e) => {
+        if (!isDragging || !dragStart) return;
+        const pt = getCellFromPointer(e.clientX, e.clientY);
+        if (!pt) return;
+        dragCells = computeLineCells(dragStart, pt);
+        updateDragVisuals();
+      });
+
+      function finishDrag(e) {
+        if (!isDragging || !dragStart) return;
+        isDragging = false;
+
+        if (dragCells.length >= 2) {
+          tapAnchor = null;
+          evaluateSelection(dragCells);
+          dragStart = null;
+          dragCells = [];
+          updateDragVisuals();
+          return;
+        }
+
+        // Single cell tap: enable tap-start -> tap-end fallback
+        const tapped = dragStart;
+        dragStart = null;
+        dragCells = [];
+
+        if (!tapAnchor) {
+          tapAnchor = tapped;
+          const board = appState.boards[appState.activeTopicId];
+          const ch = board ? board.grid[tapped.r][tapped.c] : ``;
+          setPreviewMessage(`Huruf mula "${ch}" dipilih. Ketik huruf akhir…`, `active`);
+        } else if (tapAnchor.r === tapped.r && tapAnchor.c === tapped.c) {
+          tapAnchor = null;
+          setPreviewMessage(`Pilihan dibatalkan.`, `default`);
+        } else if (areCollinear(tapAnchor, tapped)) {
+          const line = computeLineCells(tapAnchor, tapped);
+          tapAnchor = null;
+          evaluateSelection(line);
+        } else {
+          tapAnchor = tapped;
+          const board = appState.boards[appState.activeTopicId];
+          const ch = board ? board.grid[tapped.r][tapped.c] : ``;
+          setPreviewMessage(`Garisan mesti lurus. Huruf mula baharu: "${ch}"`, `active`);
+        }
+        updateDragVisuals();
+      }
+
+      stage.addEventListener(`pointerup`, finishDrag);
+      stage.addEventListener(`pointercancel`, () => {
+        isDragging = false;
+        dragStart = null;
+        dragCells = [];
+        updateDragVisuals();
+      });
+    }
+
+    function renderGrid() {
+      const gridEl = document.getElementById(`letter-grid`);
+      const board = appState.boards[appState.activeTopicId];
+      if (!gridEl || !board) return;
+
+      gridEl.innerHTML = ``;
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `grid-cell`;
+          btn.dataset.r = String(r);
+          btn.dataset.c = String(c);
+          btn.textContent = board.grid[r][c];
+          btn.setAttribute(`role`, `gridcell`);
+          btn.setAttribute(`aria-label`, `Baris ${r + 1} Lajur ${c + 1}: ${board.grid[r][c]}`);
+          gridEl.appendChild(btn);
+        }
+      }
+      renderSvgLines();
+    }
+
+    function renderTopicTabsAndTracker() {
+      let totalSolved = 0;
+      let totalQuestions = 0;
+
+      TOPIC_ORDER.forEach((tid) => {
+        const topic = TOPICS[tid];
+        const solvedCount = (appState.solvedByTopic[tid] || []).length;
+        const qCount = topic.questions.length;
+        totalSolved += solvedCount;
+        totalQuestions += qCount;
+
+        const tabBtn = document.getElementById(`tab-${tid}`);
+        const countEl = document.getElementById(`count-${tid}`);
+        if (tabBtn) tabBtn.setAttribute(`aria-selected`, tid === appState.activeTopicId ? `true` : `false`);
+        if (countEl) countEl.textContent = `${solvedCount}/${qCount}`;
+      });
+
+      const totalBadge = document.getElementById(`total-progress-badge`);
+      if (totalBadge) totalBadge.textContent = `Jumlah Keseluruhan: ${totalSolved}/${totalQuestions}`;
+
+      const activeTopic = TOPICS[appState.activeTopicId];
+      const activeSolved = appState.solvedByTopic[appState.activeTopicId] || [];
+
+      const stripStatus = document.getElementById(`strip-status-text`);
+      if (stripStatus) {
+        stripStatus.textContent = `${activeSolved.length} daripada ${activeTopic.questions.length} tempat kosong lengkap`;
+      }
+
+      const cellsEl = document.getElementById(`progress-cells`);
+      if (cellsEl) {
+        cellsEl.innerHTML = ``;
+        activeTopic.questions.forEach((q, idx) => {
+          const isSolved = activeSolved.includes(q.id);
+          const isFocused = appState.focusedQuestionId === q.id;
+          const cell = document.createElement(`button`);
+          cell.type = `button`;
+          cell.className = `season-cell`;
+          if (isSolved) cell.classList.add(`is-peak`);
+          else if (isFocused) cell.classList.add(`is-prep`);
+          cell.textContent = String(idx + 1);
+          cell.title = `Soalan ${idx + 1}${isSolved ? ` (Lengkap)` : ` (Belum Dijawab)`}`;
+          cell.setAttribute(`aria-label`, `Soalan ${idx + 1}${isSolved ? `, lengkap` : `, belum dijawab`}`);
+          cell.onclick = function() { focusQuestion(q.id); };
+          cellsEl.appendChild(cell);
+        });
+      }
+    }
+
+    function renderQuestions() {
+      const topic = TOPICS[appState.activeTopicId];
+      const solved = appState.solvedByTopic[appState.activeTopicId] || [];
+
+      const headingEl = document.getElementById(`topic-heading`);
+      if (headingEl) headingEl.textContent = topic.title;
+
+      const counterEl = document.getElementById(`panel-counter`);
+      if (counterEl) counterEl.textContent = `${solved.length} / ${topic.questions.length} Selesai`;
+
+      const compCard = document.getElementById(`completion-card`);
+      const compTitle = document.getElementById(`completion-title`);
+      const compStats = document.getElementById(`completion-stats`);
+      const nextBtn = document.getElementById(`next-topic-btn`);
+      const allComplete = solved.length === topic.questions.length;
+
+      if (compCard) {
+        compCard.classList.toggle(`is-visible`, allComplete);
+        if (allComplete) {
+          const nextIdx = (TOPIC_ORDER.indexOf(topic.id) + 1) % TOPIC_ORDER.length;
+          const nextTopic = TOPICS[TOPIC_ORDER[nextIdx]];
+          if (compTitle) {
+            compTitle.textContent = `Tahniah! Semua tempat kosong bagi ${topic.shortTitle} telah lengkap.`;
+          }
+          if (compStats) {
+            compStats.textContent = `Markah Set: ${solved.length}/${topic.questions.length} • Petunjuk Digunakan: ${appState.hintsUsed}`;
+          }
+          if (nextBtn) {
+            const btnLabel = nextBtn.querySelector(`span`);
+            if (btnLabel) {
+              btnLabel.textContent = nextIdx === 0 ? `Ulang Semula Set 1: ${nextTopic.shortTitle}` : `Teruskan ke ${nextTopic.title}`;
+            }
+          }
+        }
+      }
+
+      const listEl = document.getElementById(`questions-list`);
+      if (!listEl) return;
+      listEl.innerHTML = ``;
+
+      topic.questions.forEach((q, idx) => {
+        const isSolved = solved.includes(q.id);
+        const isFocused = appState.focusedQuestionId === q.id;
+        const hintLevel = appState.hintLevels[q.id] || 0;
+
+        const card = document.createElement(`article`);
+        card.className = `question-card`;
+        if (isSolved) card.classList.add(`is-solved`);
+        if (isFocused && !isSolved) card.classList.add(`is-focused`);
+        card.setAttribute(`tabindex`, `0`);
+        card.setAttribute(`aria-label`, `Soalan ${idx + 1}`);
+        card.onclick = function() { focusQuestion(q.id); };
+        card.onkeydown = function(ev) {
+          if (ev.key === `Enter` || ev.key === ` `) {
+            ev.preventDefault();
+            focusQuestion(q.id);
+          }
+        };
+
+        const meta = document.createElement(`div`);
+        meta.className = `question-meta`;
+
+        const qNum = document.createElement(`span`);
+        qNum.className = `q-number`;
+        qNum.textContent = `Soalan ${idx + 1}`;
+
+        const badge = document.createElement(`span`);
+        badge.className = `q-badge`;
+        badge.textContent = isSolved ? `Lengkap` : isFocused ? `Sedang Difokus` : `${q.word.length} Huruf`;
+
+        meta.appendChild(qNum);
+        meta.appendChild(badge);
+        card.appendChild(meta);
+
+        const sentence = document.createElement(`p`);
+        sentence.className = `q-sentence`;
+
+        if (q.before) {
+          sentence.appendChild(document.createTextNode(q.before));
+        }
+
+        const blank = document.createElement(`span`);
+        blank.className = `blank-slot`;
+        if (isSolved) {
+          blank.classList.add(`is-filled`);
+          blank.textContent = q.word;
+        } else if (hintLevel > 0) {
+          blank.classList.add(`is-hinted`);
+          const revealed = q.word.slice(0, hintLevel);
+          const rest = Array(q.word.length - hintLevel).fill(`_`).join(` `);
+          blank.textContent = `${revealed} ${rest}`;
+        } else {
+          blank.textContent = `______`;
+        }
+        sentence.appendChild(blank);
+
+        if (q.after) {
+          sentence.appendChild(document.createTextNode(q.after));
+        }
+        card.appendChild(sentence);
+
+        if (isSolved) {
+          const note = document.createElement(`p`);
+          note.className = `q-note`;
+          const strong = document.createElement(`strong`);
+          strong.textContent = `Nota Pengukuhan: `;
+          note.appendChild(strong);
+          note.appendChild(document.createTextNode(q.note));
+          card.appendChild(note);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      ensureBoards();
+      renderTopicTabsAndTracker();
+      renderGrid();
+      renderQuestions();
+      updateSoundButton();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneDefaultState(), saved);
+            if (!TOPICS[appState.activeTopicId]) appState.activeTopicId = `konsep`;
+            if (!appState.solvedByTopic) appState.solvedByTopic = { konsep: [], balutan: [], anggota: [] };
+            if (!appState.hintLevels) appState.hintLevels = {};
+            if (!appState.boards) appState.boards = {};
+          }
+        }
+      } catch (err) {
+        // Fallback to fresh state
+      }
+
+      ensureBoards();
+      bindGridInteractions();
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Standalone fallback
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
